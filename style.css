@@ -1,0 +1,102 @@
+:root {
+  --bg: #1a1d24;
+  --panel: #242832;
+  --text: #e8e6e3;
+  --muted: #9a97a0;
+  --accent: #d4a24e;
+  --red: #c25450;
+  --green: #6da56b;
+  --card-w: 120px;
+  --card-h: 168px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  text-align: center;
+}
+
+header { padding: 1.5rem 1rem 0.5rem; }
+h1 { margin: 0; font-size: 2.2rem; letter-spacing: 0.05em; }
+.tagline { margin: 0.25rem 0 0; color: var(--muted); font-style: italic; }
+
+main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 1rem; }
+
+#scoreboard {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.score .label { color: var(--text); font-weight: bold; margin-right: 0.4em; }
+.deck-count, .captured { color: var(--accent); }
+
+#battlefield {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slot { min-height: var(--card-h); }
+
+.card {
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 10px;
+  border: 2px solid #3a3f4d;
+  background: var(--panel);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  font-size: 1rem;
+  transition: transform 0.15s ease;
+  user-select: none;
+}
+
+.card.back {
+  background: repeating-linear-gradient(45deg, #2b3040, #2b3040 8px, #242832 8px, #242832 16px);
+  color: transparent;
+}
+
+.card .strength { font-size: 2.4rem; font-weight: bold; }
+.card .house { font-size: 0.85rem; color: var(--muted); }
+.card .icon { font-size: 1.6rem; }
+
+.card.winner { border-color: var(--green); transform: scale(1.06); }
+.card.loser { border-color: var(--red); opacity: 0.75; }
+
+#battle-log {
+  min-height: 2.5em;
+  max-width: 30rem;
+  color: var(--muted);
+}
+
+#controls { margin-top: 1rem; }
+
+button {
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 0.6em 2em;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--accent); color: var(--bg); }
+button:disabled { opacity: 0.4; cursor: default; }
+
+footer { padding: 1rem; color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--accent); }

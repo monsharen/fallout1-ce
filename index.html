@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>⚔️ Armies</h1>
+    <p class="tagline">Muster your forces. Win the field.</p>
+  </header>
+
+  <main>
+    <section id="scoreboard">
+      <div class="score" id="enemy-score">
+        <span class="label">Enemy</span>
+        <span class="deck-count" id="enemy-deck">20</span> cards ·
+        <span class="captured" id="enemy-captured">0</span> captured
+      </div>
+      <div class="score" id="player-score">
+        <span class="label">You</span>
+        <span class="deck-count" id="player-deck">20</span> cards ·
+        <span class="captured" id="player-captured">0</span> captured
+      </div>
+    </section>
+
+    <section id="battlefield">
+      <div class="slot" id="enemy-slot">
+        <div class="card back" id="enemy-card"></div>
+      </div>
+      <div id="battle-log">Press <strong>Deploy</strong> to send your next unit into battle.</div>
+      <div class="slot" id="player-slot">
+        <div class="card back" id="player-card"></div>
+      </div>
+    </section>
+
+    <section id="controls">
+      <button id="deploy-btn">Deploy</button>
+      <button id="restart-btn" hidden>Play again</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>A tiny open-source card game · <a href="https://github.com/monsharen/Armies">source</a></p>
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
